@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 5 - Tajweed - Lesson 1 Quiz</title>
+
+<style>
+body {
+    font-family: 'Noto Sans Malayalam', 'Meera', sans-serif;
+    background-color: #f4f7f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+#game-box {
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+}
+.header-info {
+    color: #00796b;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+h2 {
+    color: #2c3e50;
+    margin-top: 5px;
+    border-bottom: 2px solid #009688;
+    padding-bottom: 10px;
+}
+.btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin: 12px 0;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.start-btn {
+    background: #009688;
+    color: white;
+    font-weight: bold;
+}
+.start-btn:hover { background: #00796b; }
+
+.option-btn {
+    background: #f1f8f7;
+    border: 1px solid #cfd8dc;
+    text-align: right;
+    padding-right: 20px;
+}
+.option-btn:hover {
+    background: #e0f2f1;
+    border-color: #009688;
+}
+input {
+    width: 90%;
+    padding: 14px;
+    margin: 20px 0;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 16px;
+    text-align: center;
+}
+#info-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-weight: bold;
+    color: #546e7a;
+}
+#timer { color: #d32f2f; }
+.hidden { display: none; }
+
+.certificate {
+    background: #ffffff;
+    border: 5px double #009688;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 15px;
+    position: relative;
+}
+.certificate h3 { color: #00796b; margin-bottom: 20px; text-decoration: underline; }
+.cert-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+    border-bottom: 1px dashed #ccc;
+    padding-bottom: 5px;
+    font-size: 18px;
+}
+.instruction-box {
+    background: #fff9c4;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #fbc02d;
+    margin-top: 20px;
+    font-weight: bold;
+    color: #5d4037;
+}
+</style>
+</head>
+
+<body>
+<div id="game-box">
+
+<div id="start-screen">
+    <div class="header-info">ഫിഖ്ഹ് - പാർട്ട് 1</div>
+    <h2>ക്ലാസ് 8 | പാഠം ഒന്ന് </h2>
+    <p style="color: #666;"> മുഅ്മിനുകൾ അല്ലാതെ ശുദ്ധിയുടെ മേൽ സൂക്ഷിക്കുക യില്ല  </p>
+    <input type="text" id="player-name" placeholder="നിങ്ങളുടെ പേര് ടൈപ്പ് ചെയ്യുക">
+    <button class="btn start-btn" onclick="startGame()">ക്വിസ് തുടങ്ങാം</button>
+</div>
+
+<div id="quiz-screen" class="hidden">
+    <div id="info-bar">
+        <span>ചോദ്യം: <span id="q-no"></span>/<span id="total-q"></span></span>
+        <span id="timer">⏱ <span id="seconds">0</span>s</span>
+    </div>
+    <div id="question" style="font-size:19px; font-weight:bold; margin-bottom:25px; text-align: right; line-height: 1.6;"></div>
+    <div id="options"></div>
+</div>
+
+<div id="error-screen" class="hidden">
+    <h2 style="color: #c62828;">ശ്രമം പരാജയപ്പെട്ടു!</h2>
+    <p id="fail-msg" style="font-size: 18px; margin: 20px 0;"></p>
+    <button class="btn start-btn" onclick="location.reload()">വീണ്ടും ശ്രമിക്കുക</button>
+</div>
+
+<div id="win-screen" class="hidden">
+    <h2 style="color: #2e7d32;">🎉 അഭിനന്ദനങ്ങൾ!</h2>
+    
+    <div class="certificate">
+        <h3>വിജയ സർട്ടിഫിക്കറ്റ്</h3>
+        <div class="cert-row"><span>പേര്:</span> <b id="final-name"></b></div>
+        <div class="cert-row"><span>തീയതി:</span> <b id="final-date"></b></div>
+        <div class="cert-row"><span>സമയം:</span> <b id="final-clock"></b></div>
+        <div class="cert-row"><span>എടുത്ത സമയം:</span> <b><span id="final-duration"></span> സെക്കൻഡ്</b></div>
+        <div style="margin-top: 15px; color: #00796b; font-weight: bold;">Class 8 fiqh Lesson 1 Passed Successfully</div>
+    </div>
+
+    <div class="instruction-box">
+        📸 ഇതിന്റെ സ്ക്രീൻഷോട്ട് എടുത്ത് ഉസ്താദിന് അയച്ചു കൊടുക്കുക.
+    </div>
+    
+    <button class="btn start-btn" style="margin-top:20px;" onclick="location.reload()">വീണ്ടും കളിക്കുക</button>
+</div>
+
+</div>
+
+<script>
+const quizData = [
+    { q: "ത്വഹാറത്ത് എന്നാൽ കേവലം വൃത്തിയല്ല, മറിച്ച് ശരീരവും ആത്മാവും ഉൾക്കൊള്ളുന്ന ഏത് അവസ്ഥയാണ്?", a: "പരിശുദ്ധിയുടെ അവസ്ഥ", o: ["ആരോഗ്യകരമായ അവസ്ഥ", "പരിശുദ്ധിയുടെ അവസ്ഥ", "സന്തോഷമുള്ള അവസ്ഥ"] },
+    { q: "ആരാധനകൾ സ്വഹീഹാവാനുള്ള (ശരിയാകാനുള്ള) പ്രധാന വ്യവസ്ഥയായി പാഠത്തിൽ പറയുന്നത് എന്തിനെയാണ്?", a: "ശുദ്ധി (ത്വഹാറത്ത്)", o: ["ശുദ്ധി (ത്വഹാറത്ത്)", "സമ്പത്ത്", "യാത്ര"] },
+    { q: "ശരീരം, വസ്ത്രം, സ്ഥലം എന്നിവ നജസിൽ നിന്ന് ശുദ്ധിയാക്കലും വുളൂഅ്, കുളി തുടങ്ങിയവയും ഏത് ശുദ്ധിയുടെ ഭാഗമാണ്?", a: "ശാരീരിക ശുദ്ധി", o: ["മനസ്സിന്റെ ശുദ്ധി", "ശാരീരിക ശുദ്ധി", "വീടിന്റെ ശുദ്ധി"] },
+    { q: "ബഹുദൈവ വിശ്വാസ ആചാരങ്ങൾ ഒഴിവാക്കുന്നതും തെറ്റുകളിൽ നിന്ന് മാറി നിൽക്കുന്നതും ഏത് തരം വിശുദ്ധിയാണ്?", a: "ആത്മാവിന്റെ വിശുദ്ധി", o: ["ആത്മാവിന്റെ വിശുദ്ധി", "ശാരീരിക വിശുദ്ധി", "ഭക്ഷണത്തിന്റെ വിശുദ്ധി"] },
+    { q: "വിശ്വാസത്തിന്റെ പകുതിയായി ഇസ്‌ലാം വിശേഷിപ്പിക്കുന്നത് എന്തിനെയാണ്?", a: "ശുദ്ധി", o: ["നിസ്കാരം", "സകാത്ത്", "ശുദ്ധി"] },
+    { q: "'മുഅ്മിനീങ്ങൾ അല്ലാതെ വുളൂഹിന്റെ മേൽ സൂക്ഷിക്കുകയില്ല' എന്ന് തുടങ്ങുന്ന ഹദീസ് ഏതാണ്?", a: "ലാ യുഹാഫിദു അലൽ വുളൂ ഇല്ലാ മുഅ്മിനൂൻ", o: ["അദ്ദീനു നസീഹ", "ലാ യുഹാഫിദു അലൽ വുളൂ ഇല്ലാ മുഅ്മിനൂൻ", "ഇന്നമൽ അഅ്മാലു ബിന്നിയ്യാത്ത്"] },
+    { q: "സ്ഥിരമായി ശുദ്ധി പാലിക്കുന്നത് എന്തിനെല്ലാമുള്ള കാരണമാണ്?", a: "പ്രാർത്ഥന സ്വീകരിക്കാനും പാപങ്ങൾ പൊറുക്കാനും", o: ["പ്രാർത്ഥന സ്വീകരിക്കാനും പാപങ്ങൾ പൊറുക്കാനും", "പണം ലഭിക്കാനും", "പ്രശസ്തനാകാനും"] },
+    { q: "ശരീര ശുദ്ധി പാലിക്കുന്നത് ആത്മവിശ്വാസത്തോടൊപ്പം മറ്റേത് കാര്യത്തിനുള്ള പ്രധാന മാർഗ്ഗമാണ്?", a: "രോഗപ്രതിരോധത്തിന്", o: ["ശക്തി വർദ്ധിപ്പിക്കാൻ", "രോഗപ്രതിരോധത്തിന്", "വേഗത കൂടാൻ"] },
+    { q: "നന്നായി വുളൂഅ് ചെയ്ത് ഭയഭക്തിയോടെ നിസ്കരിച്ചാൽ ഏത് തരം പാപങ്ങളാണ് പൊറുക്കപ്പെടുക?", a: "വൻ പാപങ്ങൾ ഒഴികെയുള്ള കഴിഞ്ഞുപോയ പാപങ്ങൾ", o: ["എല്ലാ പാപങ്ങളും", "വൻ പാപങ്ങൾ മാത്രം", "വൻ പാപങ്ങൾ ഒഴികെയുള്ള കഴിഞ്ഞുപോയ പാപങ്ങൾ"] },
+    { q: "ജടപിടിച്ച തലമുടിയുള്ള ഒരാളെ കണ്ടപ്പോൾ നബി(സ) ചോദിച്ച ചോദ്യം എന്ത്?", a: "ഇയാൾക്ക് തന്റെ തലമുടി ഒതുക്കാൻ ഒന്നും ലഭിച്ചില്ലേ?", o: ["ഇയാൾ എവിടെ പോകുന്നു?", "ഇയാൾക്ക് തന്റെ തലമുടി ഒതുക്കാൻ ഒന്നും ലഭിച്ചില്ലേ?", "ഇയാൾക്ക് വിശക്കുന്നുണ്ടോ?"] },
+    { q: "അഴുക്കുപുരണ്ട വസ്ത്രം ധരിച്ച ഒരാളെ കണ്ടപ്പോൾ നബി(സ) ചോദിച്ച ചോദ്യം എന്ത്?", a: "ഇയാൾക്ക് തന്റെ വസ്ത്രം കഴുകാൻ ഒന്നും ലഭിച്ചില്ലേ?", o: ["ഇയാൾക്ക് തന്റെ വസ്ത്രം കഴുകാൻ ഒന്നും ലഭിച്ചില്ലേ?", "ഇത് പുതിയ വസ്ത്രമാണോ?", "വസ്ത്രം എവിടെ നിന്ന് വാങ്ങി?"] },
+    { q: "നഖം മുറിക്കുക, മുടി ചീകുക, മിസ്വാക്ക് ചെയ്യുക തുടങ്ങിയവ ഏത് വിഭാഗത്തിൽ പെടുന്നു?", a: "തിരുസുന്നത്തുകൾ", o: ["ഫർളുകൾ", "തിരുസുന്നത്തുകൾ", "കറാഹത്തുകൾ"] },
+    { q: "ശുചീകരണത്തിന് ഉപയോഗിക്കുന്ന വെള്ളം പ്രധാനമായും എത്ര വിധമാണ്?", a: "മൂന്ന് (3)", o: ["രണ്ട് (2)", "മൂന്ന് (3)", "നാല് (4)"] },
+    { q: "വുളൂഹിന്റെയോ കുളിയുടെയോ ഫർളിൽ ഉപയോഗിച്ച വെള്ളത്തെ എന്ത് വിളിക്കുന്നു?", a: "മുസ്തഅ്മൽ", o: ["ത്വഹൂർ", "മുസ്തഅ്മൽ", "മുത്തനജ്ജിസ്"] },
+    { q: "രണ്ട് കുല്ലത്തിൽ താഴെയുള്ള വെള്ളത്തിൽ കൈയിട്ടാൽ അത് മുസ്തഅ്മലാകാതിരിക്കാൻ എന്ത് നിയ്യത്ത് വേണം?", a: "കോരിയെടുക്കുന്നു (ഇഗ്‌തിറാഫ്) എന്ന നിയ്യത്ത്", o: ["കുളിക്കുന്നു എന്ന നിയ്യത്ത്", "കോരിയെടുക്കുന്നു (ഇഗ്‌തിറാഫ്) എന്ന നിയ്യത്ത്", "നിയ്യത്ത് വേണ്ട"] },
+    { q: "മുസ്തഅ്മൽ വെള്ളം എപ്പോൾ ത്വഹൂറായി (ശുദ്ധീകരണത്തിന് പറ്റുന്ന വെള്ളം) മാറും?", a: "ഒരുമിച്ചു കൂട്ടി രണ്ട് കുല്ലത്ത് ആകുമ്പോൾ", o: ["ചൂടാക്കുമ്പോൾ", "ഒരുമിച്ചു കൂട്ടി രണ്ട് കുല്ലത്ത് ആകുമ്പോൾ", "അരിച്ചെടുക്കുമ്പോൾ"] },
+    { q: "വെള്ളത്തിൽ കലരാത്ത ത്വാഹിറായ എണ്ണ പോലുള്ളതുകൊണ്ട് വ്യത്യാസം വന്ന വെള്ളത്തിന്റെ വിധി എന്ത്?", a: "ശുദ്ധീകരണത്തിന് ഉപയോഗിക്കാം", o: ["ഉപയോഗിക്കാൻ പാടില്ല", "ശുദ്ധീകരണത്തിന് ഉപയോഗിക്കാം", "നജസാണ്"] },
+    { q: "മുത്തനജ്ജിസായ വെള്ളം (നജസ് കലർന്നത്) എപ്പോഴാണ് വീണ്ടും ശുദ്ധിയാകുന്നത്?", a: "സ്വയം നിലക്കോ മറ്റു വെള്ളം ചേർന്നോ രണ്ട് കുല്ലത്താവുകയും ഗുണവ്യത്യാസം നീങ്ങുകയും ചെയ്താൽ", o: ["വെയിലത്ത് വെച്ചാൽ", "സ്വയം നിലക്കോ മറ്റു വെള്ളം ചേർന്നോ രണ്ട് കുല്ലത്താവുകയും ഗുണവ്യത്യാസം നീങ്ങുകയും ചെയ്താൽ", "ഒരിക്കലും ശുദ്ധിയാവില്ല"] },
+    { q: "മുത്തനജ്ജിസ് വെള്ളവും തഹൂർ വെള്ളവും തിരിച്ചറിയാതെ വന്നാൽ എന്ത് ചെയ്യണം?", a: "ഗവേഷണം (ഇജ്തിഹാദ്) ചെയ്ത് ശുദ്ധിയുള്ളത് കണ്ടെത്തണം", o: ["രണ്ടും ഒഴിവാക്കണം", "ഗവേഷണം (ഇജ്തിഹാദ്) ചെയ്ത് ശുദ്ധിയുള്ളത് കണ്ടെത്തണം", "തയമ്മും ചെയ്യണം"] },
+    { q: "നജസും തഹൂർ വെള്ളവും തിരിച്ചറിയാതെ വരികയും വേറെ വെള്ളം ഇല്ലാതിരിക്കുകയും ചെയ്താൽ എന്ത് ചെയ്യണം?", a: "തയമ്മും ചെയ്യണം", o: ["ഏതെങ്കിലും ഒന്ന് ഉപയോഗിക്കാം", "തയമ്മും ചെയ്യണം", "നിസ്കാരം ഒഴിവാക്കണം"] },
+    { q: "തഹൂറും താഹിറും തിരിച്ചറിയാതെ വന്നാൽ എങ്ങനെ ശുദ്ധീകരിക്കണം?", a: "രണ്ട് വെള്ളം കൊണ്ടും രണ്ട് ഘട്ടമായി ശുദ്ധീകരിക്കണം", o: ["രണ്ട് വെള്ളം കൊണ്ടും രണ്ട് ഘട്ടമായി ശുദ്ധീകരിക്കണം", "തയമ്മും ചെയ്യണം", "ഗവേഷണം ചെയ്താൽ മതി"] },
+    { q: "വുളൂഹിന് ശേഷം അല്ലാഹുവേ ഞങ്ങളെ 'തൗബ ചെയ്യുന്നവരിലും ശുദ്ധിയുള്ളവരിലും' ഉൾപ്പെടുത്തണേ എന്ന് അപേക്ഷിക്കുന്ന പ്രാർത്ഥന ഏതാണ്?", a: "അല്ലാഹുമ്മ ജഅ്നീ മിന തവ്വാബീന...", o: ["അല്ലാഹുമ്മ ബാരിക് ലനാ", "അല്ലാഹുമ്മ ജഅ്നീ മിന തവ്വാബീന...", "റബ്ബനാ ആതിനാ"] },
+    { q: "ശാരീരിക ശുദ്ധിയിൽ താഴെ പറയുന്നവയിൽ ഏതാണ് ഉൾപ്പെടുന്നത്?", a: "ശരീരം, വസ്ത്രം, സ്ഥലം എന്നിവ നജസിൽ നിന്ന് ശുദ്ധിയാക്കൽ", o: ["ശരീരം, വസ്ത്രം, സ്ഥലം എന്നിവ നജസിൽ നിന്ന് ശുദ്ധിയാക്കൽ", "സത്യം പറയുക", "ദാനം ചെയ്യുക"] },
+    { q: "ചെറുതും വലുതുമായ അശുദ്ധികളിൽ നിന്ന് ശുദ്ധിയാകുന്നതിനെ പറയുന്ന പേരെന്ത്?", a: "ത്വഹാറത്ത്", o: ["സകാത്ത്", "ത്വഹാറത്ത്", "ഇബാദത്ത്"] },
+    { q: "പാഠം അവസാനിക്കുന്ന പ്രാർത്ഥനയിൽ ഏത് വിഭാഗത്തിൽ ഉൾപ്പെടുത്താനാണ് അപേക്ഷിക്കുന്നത്?", a: "തൗബ ചെയ്യുന്നവരിലും ശുദ്ധിയുള്ളവരിലും സജ്ജനങ്ങളിലും", o: ["തൗബ ചെയ്യുന്നവരിലും ശുദ്ധിയുള്ളവരിലും സജ്ജനങ്ങളിലും", "സമ്പന്നരിൽ", "യാത്രക്കാരിൽ"] }
+];
+let currentIndex = 0;
+let secondsElapsed = 0;
+let timerInterval;
+let playerName = "";
+
+function shuffle(array) {
+    return array.sort(() => Math.random() - 0.5);
+}
+
+function startGame() {
+    playerName = document.getElementById("player-name").value.trim();
+    if (!playerName) {
+        alert("ദയവായി പേര് ടൈപ്പ് ചെയ്യുക!");
+        return;
+    }
+    
+    shuffle(quizData);
+    currentIndex = 0;
+    secondsElapsed = 0;
+    
+    // ആകെ ചോദ്യങ്ങളുടെ എണ്ണം ഇവിടെ കാണിക്കുന്നു
+    document.getElementById("total-q").innerText = quizData.length;
+    
+    document.getElementById("start-screen").classList.add("hidden");
+    document.getElementById("quiz-screen").classList.remove("hidden");
+    
+    timerInterval = setInterval(() => {
+        secondsElapsed++;
+        document.getElementById("seconds").innerText = secondsElapsed;
+    }, 1000);
+    
+    showQuestion();
+}
+
+function showQuestion() {
+    let q = quizData[currentIndex];
+    document.getElementById("q-no").innerText = currentIndex + 1;
+    document.getElementById("question").innerText = q.q;
+    
+    let optDiv = document.getElementById("options");
+    optDiv.innerHTML = "";
+    
+    let options = [...q.o];
+    shuffle(options);
+    
+    options.forEach(opt => {
+        let btn = document.createElement("button");
+        btn.className = "btn option-btn";
+        btn.innerText = opt;
+        btn.onclick = () => {
+            if (opt === q.a) {
+                currentIndex++;
+                if (currentIndex < quizData.length) showQuestion();
+                else showWin();
+            } else {
+                gameOver(q.a);
+            }
+        };
+        optDiv.appendChild(btn);
+    });
+}
+
+function gameOver(correct) {
+    clearInterval(timerInterval);
+    document.getElementById("quiz-screen").classList.add("hidden");
+    document.getElementById("error-screen").classList.remove("hidden");
+    document.getElementById("fail-msg").innerHTML = `തെറ്റായ ഉത്തരം! <br><br> ശരിയായ ഉത്തരം: <br> <b style="color:#009688;">${correct}</b>`;
+}
+
+function showWin() {
+    clearInterval(timerInterval);
+    
+    let now = new Date();
+    let dateStr = now.toLocaleDateString('ml-IN');
+    let timeStr = now.toLocaleTimeString('ml-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+    document.getElementById("quiz-screen").classList.add("hidden");
+    document.getElementById("win-screen").classList.remove("hidden");
+    
+    document.getElementById("final-name").innerText = playerName;
+    document.getElementById("final-date").innerText = dateStr;
+    document.getElementById("final-clock").innerText = timeStr;
+    document.getElementById("final-duration").innerText = secondsElapsed;
+}
+</script>
+
+</body>
+</html>
